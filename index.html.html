@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body { font-family: Arial; background: #eef; padding: 2rem; }
+    .container {
+      background: white;
+      padding: 2rem;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    #message {
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+     <button onclick="resetAccount()">Reset Credentials</button>
+    <button onclick="login()">Login</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function login() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const messageDiv = document.getElementById("message");
+
+      // No input
+      if (!username || !password) {
+        messageDiv.style.color = "blue";
+        messageDiv.textContent = "No login information found. Redirecting to account creation...";
+        setTimeout(() => {
+          window.open('create-account.html');
+        }, 1500);
+        return;
+      }
+
+      const storedUser = localStorage.getItem("user");
+      const storedPass = localStorage.getItem("pass");
+
+      // No account exists
+      if (!storedUser || !storedPass) {
+        messageDiv.style.color = "blue";
+        messageDiv.textContent = "No account exists. Redirecting to account creation...";
+        setTimeout(() => {
+          window.open('create-account.html');
+        }, 1500);
+        return;
+      }
+
+      // Correct login
+      if (username === storedUser && password === storedPass) {
+        window.open('sucess.html');
+        return;
+      }
+
+      // Incorrect login
+      messageDiv.style.color = "red";
+      messageDiv.innerHTML = `
+        Incorrect login. <br>
+        
+      `;
+    }
+
+    function resetAccount() {
+      localStorage.removeItem("user");
+      localStorage.removeItem("pass");
+      alert("Credentials cleared. Redirecting to account creation...");
+      window.open('create-account.html');
+    }
+  </script>
+</body>
+</html>
+
+</body>
+</html>
